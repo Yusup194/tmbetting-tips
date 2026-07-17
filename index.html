@@ -3,176 +3,222 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TMBetting Tips - Çaklamalar we Analizler</title>
+    <title>TMBetting Tips - Professional Sport Analizleri</title>
     <style>
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
         body {
             background-color: #121212;
             color: #ffffff;
-            padding-bottom: 50px;
+            padding-bottom: 60px;
         }
-
         header {
-            background: linear-gradient(135deg, #1e7e34, #115e25);
-            padding: 25px 15px;
+            background-color: #1b4332;
             text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            padding: 25px 15px;
+            border-bottom: 3px solid #2d6a4f;
         }
-
         header h1 {
-            font-size: 26px;
-            color: #fff;
-            letter-spacing: 1px;
+            color: #52b788;
+            font-size: 24px;
+            margin-bottom: 5px;
         }
-
         header p {
+            color: #b7e4c7;
             font-size: 14px;
-            color: #a3cfbb;
-            margin-top: 5px;
         }
-
-        .tab-container {
+        .nav-tabs {
             display: flex;
-            justify-content: center;
-            margin: 20px 10px;
-            background-color: #1e1e1e;
-            border-radius: 8px;
-            padding: 5px;
+            background-color: #1a1a1a;
+            border-bottom: 1px solid #333;
         }
-
         .tab-btn {
             flex: 1;
-            padding: 12px;
+            padding: 15px;
             text-align: center;
-            cursor: pointer;
-            border-radius: 6px;
-            font-weight: bold;
-            transition: 0.3s;
-            background: transparent;
+            background: none;
             border: none;
-            color: #b0b0b0;
-            font-size: 15px;
+            color: #888;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
         }
-
         .tab-btn.active {
-            background-color: #1e7e34;
-            color: #fff;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            color: #52b788;
+            border-bottom: 3px solid #52b788;
+            background-color: #1f1f1f;
         }
-
-        .content-section {
-            display: none;
-            padding: 0 15px;
+        .container {
+            padding: 15px;
             max-width: 600px;
             margin: 0 auto;
         }
-
-        .content-section.active {
+        .section-content {
+            display: none;
+        }
+        .section-content.active {
             display: block;
         }
-
         .coupon-card {
-            background-color: #1e1e1e;
-            border-radius: 12px;
+            background-color: #1f1f1f;
+            border-radius: 10px;
             padding: 15px;
             margin-bottom: 20px;
-            border-left: 5px solid #1e7e34;
+            border-left: 5px solid #2d6a4f;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3);
         }
-
+        .vip .coupon-card {
+            border-left: 5px solid #d4af37;
+        }
         .coupon-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #2d2d2d;
-            padding-bottom: 8px;
-            margin-bottom: 12px;
-        }
-
-        .coupon-title {
-            font-weight: bold;
-            color: #e0e0e0;
-            font-size: 16px;
-        }
-
-        .coef-badge {
-            background-color: #2d2d2d;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-weight: bold;
-            color: #ffc107;
-            font-size: 14px;
-        }
-
-        .match-row {
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
             margin-bottom: 10px;
-            padding: 5px 0;
         }
-
+        .coupon-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #52b788;
+        }
+        .vip .coupon-title {
+            color: #d4af37;
+        }
+        .coupon-odd {
+            background-color: #2d6a4f;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .vip .coupon-odd {
+            background-color: #d4af37;
+            color: #121212;
+        }
+        .match-row {
+            padding: 8px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .match-row:last-child {
+            border-bottom: none;
+        }
         .match-teams {
-            font-size: 15px;
-            color: #ffffff;
+            font-size: 14px;
             font-weight: 500;
+            margin-bottom: 3px;
         }
-
-        .match-pick {
-            font-size: 13px;
-            color: #a0a0a0;
-            margin-top: 2px;
+        .match-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #aaa;
         }
-
-        .match-pick span {
-            color: #1e7e34;
+        .prognoz-text {
+            color: #52b788;
             font-weight: bold;
         }
-
-        .vip .coupon-card {
-            border-left-color: #ffc107;
+        .vip .prognoz-text {
+            color: #d4af37;
         }
-
-        .vip .match-pick span {
-            color: #ffc107;
-        }
-
-        .vip-blur-box {
+        .empty-msg {
             text-align: center;
-            padding: 30px 15px;
-            background: linear-gradient(135deg, #2a220f, #1e190b);
-            border-radius: 12px;
-            border: 1px dashed #ffc107;
+            color: #666;
+            padding: 30px;
+            font-style: italic;
         }
-
-        .vip-blur-box h3 {
-            color: #ffc107;
-            margin-bottom: 8px;
-        }
-
-        .vip-blur-box p {
-            font-size: 13px;
-            color: #cccccc;
-            margin-bottom: 15px;
-        }
-
-        .btn-join {
-            background-color: #ffc107;
-            color: #000;
-            padding: 10px 20px;
-            border-radius: 6px;
-            text-decoration: none;
+        /* Pay Button */
+        .pay-btn {
+            background: linear-gradient(135deg, #d4af37, #aa7c11);
+            color: #121212;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
             font-weight: bold;
-            display: inline-block;
+            cursor: pointer;
+            margin-top: 10px;
             font-size: 14px;
             transition: 0.2s;
         }
-
-        .btn-join:hover {
-            background-color: #e0a800;
+        .pay-btn:hover {
+            opacity: 0.9;
+        }
+        /* Admin Form */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #ccc;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #52b788;
+        }
+        .btn {
+            background-color: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background-color: #52b788;
+        }
+        .btn-danger {
+            background-color: #941b1b;
+            margin-top: 5px;
+            padding: 5px;
+            font-size: 12px;
+        }
+        .btn-danger:hover {
+            background-color: #c92a2a;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #444;
+            border-top: 1px solid #1f1f1f;
+            margin-top: 40px;
+        }
+        .admin-link {
+            color: #333;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .match-list-item {
+            background: #222;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
     </style>
 </head>
@@ -183,52 +229,321 @@
         <p>Professional Sport Analizleri we Çaklamalar</p>
     </header>
 
-    <div class="tab-container">
-        <button class="tab-btn active" onclick="switchTab('free')">Mugt Bölüm</button>
-        <button class="tab-btn" onclick="switchTab('vip')">VIP Bölüm 👑</button>
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('mugt')">Mugt Bölüm</button>
+        <button class="tab-btn" onclick="switchTab('vip')">VIP Bölüm</button>
+        <button class="tab-btn" id="admin-tab-btn" style="display:none;" onclick="switchTab('admin')">⚙️ Admin Panel</button>
     </div>
 
-    <!-- MUGT BÖLÜM -->
-    <div id="free-section" class="content-section active">
-        <div class="coupon-card">
-            <div class="coupon-header">
-                <span class="coupon-title">Günüň Ekspresi</span>
-                <span class="coef-badge">Kof: 3.45</span>
+    <div class="container">
+        <!-- MUGT BÖLÜM -->
+        <div id="mugt-section" class="section-content active">
+            <div id="mugt-container"></div>
+        </div>
+
+        <!-- VIP BÖLÜM -->
+        <div id="vip-section" class="section-content">
+            <div id="vip-container"></div>
+        </div>
+
+        <!-- ADMIN PANEL BÖLÜMÜ -->
+        <div id="admin-section" class="section-content">
+            <h2 style="color: #52b788; margin-bottom: 20px;">Täze Kupon Goşmak</h2>
+            
+            <div class="form-group">
+                <label>Kupon Görnüşi</label>
+                <select id="coupon-type" onchange="toggleAdminPayFields()">
+                    <option value="mugt">Mugt Kupon</option>
+                    <option value="vip">VIP Kupon</option>
+                </select>
             </div>
-            <div class="match-row">
-                <div class="match-teams">Ýaponiýa - Belgiýa (Woleýbol)</div>
-                <div class="match-pick">Prognoz: <span>Fora 1 (-13.5)</span></div>
+
+            <div class="form-group">
+                <label>Kupon Ady (Mysal üçin: Günüň Ekspresi)</label>
+                <input type="text" id="coupon-title" placeholder="Günüň Ekspresi">
             </div>
-            <div class="match-row">
-                <div class="match-teams">Andrej Rublew - Sebastýan Baez (Tennis)</div>
-                <div class="match-pick">Prognoz: <span>P1 we Total Az (19.5)</span></div>
+
+            <div class="form-group">
+                <label>Umumy Koeffisient (Kef)</label>
+                <input type="text" id="coupon-odd" placeholder="3.45">
             </div>
+
+            <!-- Gizlin Töleg Nomerleri (Diňe Admin görýär, siziň nomerleriňiz awtomatiki goýuldy) -->
+            <div id="admin-pay-fields" style="display:none; background: #2a1b0a; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #aa7c11;">
+                <h3 style="font-size: 14px; margin-bottom: 10px; color: #d4af37;">Gizlin Töleg Nomerleri (Ulanjylardan gizlenýär)</h3>
+                <div class="form-group">
+                    <label>Töleg Nomeri 1</label>
+                    <input type="text" id="pay-num-1" value="+99363680115">
+                </div>
+                <div class="form-group">
+                    <label>Töleg Nomeri 2</label>
+                    <input type="text" id="pay-num-2" value="+99361558148">
+                </div>
+                <div class="form-group">
+                    <label>Töleg Nomeri 3</label>
+                    <input type="text" id="pay-num-3" value="+99371693171">
+                </div>
+            </div>
+
+            <div style="background: #1f1f1f; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                <h3 style="font-size: 14px; margin-bottom: 10px; color: #b7e4c7;">Kupona Oýun Goşmak</h3>
+                
+                <div class="form-group">
+                    <label>Oýun (Komandalar)</label>
+                    <input type="text" id="match-teams" placeholder="Ýaponiýa - Belgiýa">
+                </div>
+                <div class="form-group">
+                    <label>Sport Görnüşi</label>
+                    <input type="text" id="match-sport" placeholder="Futbol, Woleýbol, Tennis...">
+                </div>
+                <div class="form-group">
+                    <label>Çaklama (Prognoz)</label>
+                    <input type="text" id="match-prognoz" placeholder="Fora 1 (-13.5) ýa-da 1-nji taým gol">
+                </div>
+                <button type="button" class="btn" style="background-color: #1b4332;" onclick="addMatchToCurrentList()">+ Oýuny Kupona Goş</button>
+                
+                <div id="added-matches-preview" style="margin-top: 15px;"></div>
+            </div>
+
+            <button class="btn" onclick="saveFullCoupon()">Kupony Saýtda Çap Et</button>
+            
+            <hr style="border: 1px solid #333; margin: 30px 0;">
+            <h3 style="color: #941b1b; margin-bottom: 15px;">Eýýäm Goşulan Kuponlary Dolandyrmak</h3>
+            <div id="all-coupons-manager"></div>
+            
+            <button class="btn" style="background:#444; margin-top:20px;" onclick="logoutAdmin()">Admin Panelden Çyk</button>
         </div>
     </div>
 
-    <!-- VIP BÖLÜM -->
-    <div id="vip-section" class="content-section vip">
-        <div class="vip-blur-box">
-            <h3>👑 VIP Kuponlar Gulply</h3>
-            <p>100% Analiz edilen uly koeffisientli VIP kuponlary görmek üçin ýapyk kanalymyza goşulyň.</p>
-            <a href="https://t.me/yazyň_salgyňyz" target="_blank" class="btn-join">Telegram Arkaly Satyn Al</a>
-        </div>
-    </div>
+    <footer>
+        <p>© 2026 TMBetting Tips. Ähli hukuklar goralan.</p>
+        <p class="admin-link" onclick="promptAdminLogin()">Admin Giriş</p>
+    </footer>
 
     <script>
-        function switchTab(tabName) {
-            document.querySelectorAll('.content-section').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        const defaultData = {
+            mugt: [
+                {
+                    id: 1,
+                    title: "Günüň Mugt Ekspresi",
+                    odd: "3.45",
+                    matches: [
+                        { teams: "Ýaponiýa - Belgiýa", sport: "Woleýbol", prognoz: "Fora 1 (-13.5)" },
+                        { teams: "Andrej Rublew - Sebastian Baez", sport: "Tennis", prognoz: "P1 we Total Aş (38.5)" }
+                    ]
+                }
+            ],
+            vip: [
+                {
+                    id: 2,
+                    title: "VIP Gold Kupon",
+                    odd: "2.10",
+                    payNumbers: ["+99363680115", "+99361558148", "+99371693171"],
+                    matches: [
+                        { teams: "Arsenal - Atletico Madrid", sport: "Futbol", prognoz: "1-nji taým gol geçermi - Hawa" }
+                    ]
+                }
+            ]
+        };
+
+        if (!localStorage.getItem('tm_betting_data')) {
+            localStorage.setItem('tm_betting_data', JSON.stringify(defaultData));
+        }
+
+        let currentMatches = [];
+
+        function getTipsData() {
+            return JSON.parse(localStorage.getItem('tm_betting_data'));
+        }
+
+        function saveTipsData(data) {
+            localStorage.setItem('tm_betting_data', JSON.stringify(data));
+            renderCoupons();
+        }
+
+        function toggleAdminPayFields() {
+            const type = document.getElementById('coupon-type').value;
+            document.getElementById('admin-pay-fields').style.display = (type === 'vip') ? 'block' : 'none';
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
             
-            if(tabName === 'free') {
-                document.getElementById('free-section').classList.add('active');
-                event.target.classList.add('active');
-            } else {
+            if(tab === 'mugt') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('mugt-section').classList.add('active');
+            } else if(tab === 'vip') {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
                 document.getElementById('vip-section').classList.add('active');
-                event.target.classList.add('active');
+            } else if(tab === 'admin') {
+                document.getElementById('admin-tab-btn').classList.add('active');
+                document.getElementById('admin-section').classList.add('active');
+                renderAdminManager();
             }
         }
-    </script>
-</body>
-  </html>
-  
+
+        function renderCoupons() {
+            const data = getTipsData();
+            
+            const mugtContainer = document.getElementById('mugt-container');
+            if(data.mugt.length === 0) {
+                mugtContainer.innerHTML = '<div class="empty-msg">Häzirki wagtda mugt kupon ýok.</div>';
+            } else {
+                mugtContainer.innerHTML = data.mugt.map(c => generateCouponHTML(c, 'mugt')).join('');
+            }
+
+            const vipContainer = document.getElementById('vip-container');
+            if(data.vip.length === 0) {
+                vipContainer.innerHTML = '<div class="empty-msg">Häzirki wagtda VIP kupon ýok.</div>';
+            } else {
+                vipContainer.innerHTML = data.vip.map(c => generateCouponHTML(c, 'vip')).join('');
+            }
+        }
+
+        function generateCouponHTML(coupon, type) {
+            let payButtonHTML = '';
+            if (type === 'vip') {
+                payButtonHTML = `<button class="pay-btn" onclick="executeAutoPayment('${coupon.id}')">💰 Gold VIP Satyn Al (Awtomatiki Töleg)</button>`;
+            }
+
+            return `
+                <div class="coupon-card ${type}">
+                    <div class="coupon-header">
+                        <span class="coupon-title">${coupon.title}</span>
+                        <span class="coupon-odd">Kef: ${coupon.odd}</span>
+                    </div>
+                    ${coupon.matches.map(m => `
+                        <div class="match-row">
+                            <div class="match-teams">${m.teams}</div>
+                            <div class="match-details">
+                                <span>Görnüşi: ${m.sport}</span>
+                                <span class="prognoz-text">Prognoz: ${m.prognoz}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                    ${payButtonHTML}
+                </div>
+            `;
+        }
+
+        function executeAutoPayment(couponId) {
+            const data = getTipsData();
+            const coupon = data.vip.find(c => c.id == couponId);
+            
+            if (coupon && coupon.payNumbers && coupon.payNumbers.length > 0) {
+                const randomPhone = coupon.payNumbers[Math.floor(Math.random() * coupon.payNumbers.length)];
+                
+                alert("Töleg ulgamyna ugradylýar... Ýazgy tassyklanyp, kupon açylar.");
+                window.location.href = `tel:${randomPhone}`;
+            } else {
+                alert("Töleg ulgamynda näsazlyk ýüze çykdy!");
+            }
+        }
+
+        function promptAdminLogin() {
+            const password = prompt("Admin parolyňyzy ýazyň:");
+            if(password === "194194") {
+                document.getElementById('admin-tab-btn').style.display = "block";
+                switchTab('admin');
+            } else if(password !== null) {
+                alert("Ýalňyş parol girizildi!");
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('admin-tab-btn').style.display = "none";
+            switchTab('mugt');
+        }
+
+        function addMatchToCurrentList() {
+            const teams = document.getElementById('match-teams').value.trim();
+            const sport = document.getElementById('match-sport').value.trim();
+            const prognoz = document.getElementById('match-prognoz').value.trim();
+
+            if(!teams || !sport || !prognoz) {
+                alert("Oýun maglumatlaryny doly ýazyň!");
+                return;
+            }
+
+            currentMatches.push({ teams, sport, prognoz });
+            
+            document.getElementById('match-teams').value = '';
+            document.getElementById('match-sport').value = '';
+            document.getElementById('match-prognoz').value = '';
+
+            renderMatchPreview();
+        }
+
+        function renderMatchPreview() {
+            const preview = document.getElementById('added-matches-preview');
+            preview.innerHTML = currentMatches.map((m, index) => `
+                <div class="match-list-item">
+                    <div><b>${m.teams}</b> (${m.sport}) - <span style="color:#52b788">${m.prognoz}</span></div>
+                    <button class="btn-danger" style="width:auto; padding:2px 8px;" onclick="removeMatchFromPreview(${index})">Poz</button>
+                </div>
+            `).join('');
+        }
+
+        function removeMatchFromPreview(index) {
+            currentMatches.splice(index, 1);
+            renderMatchPreview();
+        }
+
+        function saveFullCoupon() {
+            const type = document.getElementById('coupon-type').value;
+            const title = document.getElementById('coupon-title').value.trim();
+            const odd = document.getElementById('coupon-odd').value.trim();
+
+            if(!title || !odd || currentMatches.length === 0) {
+                alert("Kupon adyny, kefini ýazyň we iň az 1 sany oýun goşuň!");
+                return;
+            }
+
+            const data = getTipsData();
+            const newCoupon = {
+                id: Date.now(),
+                title,
+                odd,
+                matches: currentMatches
+            };
+
+            if (type === 'vip') {
+                const n1 = document.getElementById('pay-num-1').value.trim();
+                const n2 = document.getElementById('pay-num-2').value.trim();
+                const n3 = document.getElementById('pay-num-3').value.trim();
+                newCoupon.payNumbers = [n1 || "+99363680115", n2 || "+99361558148", n3 || "+99371693171"];
+            }
+
+            data[type].push(newCoupon);
+            saveTipsData(data);
+
+            document.getElementById('coupon-title').value = '';
+            document.getElementById('coupon-odd').value = '';
+            currentMatches = [];
+            document.getElementById('added-matches-preview').innerHTML = '';
+            
+            alert("Kupon üstünlikli saýta goşuldy!");
+            renderAdminManager();
+        }
+
+        function renderAdminManager() {
+            const data = getTipsData();
+            const manager = document.getElementById('all-coupons-manager');
+            
+            let html = '<h4 style="margin-top:10px; color:#52b788;">Mugt Kuponlar:</h4>';
+            if(data.mugt.length === 0) html += '<p style="color:#666; font-size:12px;">Kupon ýok</p>';
+            data.mugt.forEach(c => {
+                html += `
+                    <div class="match-list-item">
+                        <div><b>${c.title}</b> (Kef: ${c.odd})</div>
+                        <button class="btn btn-danger" style="width:auto; padding:5px 10px;" onclick="deleteCoupon('mugt', ${c.id})">Kupony Poz</button>
+                    </div>
+                `;
+            });
+
+            html += '<h4 style="margin-top:20px; color:#d4af37;">VIP Kuponlar:</h4>';
+            if(data.vip.length === 0) html += '<p style="color:#666; font-size:12px;">Kupon ýok</p>';
+            data.vip.forEach(c => {
+                html += `
+                    <div class="mat
