@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMBetting Tips - Çaklamalar we Analizler</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e7e34, #115e25);
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        header h1 {
+            font-size: 26px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #a3cfbb;
+            margin-top: 5px;
+        }
+
+        .tab-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 10px;
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 5px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+            background: transparent;
+            border: none;
+            color: #b0b0b0;
+            font-size: 15px;
+        }
+
+        .tab-btn.active {
+            background-color: #1e7e34;
+            color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .content-section {
+            display: none;
+            padding: 0 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .coupon-card {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #1e7e34;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .coupon-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2d2d2d;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .coupon-title {
+            font-weight: bold;
+            color: #e0e0e0;
+            font-size: 16px;
+        }
+
+        .coef-badge {
+            background-color: #2d2d2d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #ffc107;
+            font-size: 14px;
+        }
+
+        .match-row {
+            margin-bottom: 10px;
+            padding: 5px 0;
+        }
+
+        .match-teams {
+            font-size: 15px;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .match-pick {
+            font-size: 13px;
+            color: #a0a0a0;
+            margin-top: 2px;
+        }
+
+        .match-pick span {
+            color: #1e7e34;
+            font-weight: bold;
+        }
+
+        .vip .coupon-card {
+            border-left-color: #ffc107;
+        }
+
+        .vip .match-pick span {
+            color: #ffc107;
+        }
+
+        .vip-blur-box {
+            text-align: center;
+            padding: 30px 15px;
+            background: linear-gradient(135deg, #2a220f, #1e190b);
+            border-radius: 12px;
+            border: 1px dashed #ffc107;
+        }
+
+        .vip-blur-box h3 {
+            color: #ffc107;
+            margin-bottom: 8px;
+        }
+
+        .vip-blur-box p {
+            font-size: 13px;
+            color: #cccccc;
+            margin-bottom: 15px;
+        }
+
+        .btn-join {
+            background-color: #ffc107;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .btn-join:hover {
+            background-color: #e0a800;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TMBetting Tips</h1>
+        <p>Professional Sport Analizleri we Çaklamalar</p>
+    </header>
+
+    <div class="tab-container">
+        <button class="tab-btn active" onclick="switchTab('free')">Mugt Bölüm</button>
+        <button class="tab-btn" onclick="switchTab('vip')">VIP Bölüm 👑</button>
+    </div>
+
+    <!-- MUGT BÖLÜM -->
+    <div id="free-section" class="content-section active">
+        <div class="coupon-card">
+            <div class="coupon-header">
+                <span class="coupon-title">Günüň Ekspresi</span>
+                <span class="coef-badge">Kof: 3.45</span>
+            </div>
+            <div class="match-row">
+                <div class="match-teams">Ýaponiýa - Belgiýa (Woleýbol)</div>
+                <div class="match-pick">Prognoz: <span>Fora 1 (-13.5)</span></div>
+            </div>
+            <div class="match-row">
+                <div class="match-teams">Andrej Rublew - Sebastýan Baez (Tennis)</div>
+                <div class="match-pick">Prognoz: <span>P1 we Total Az (19.5)</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIP BÖLÜM -->
+    <div id="vip-section" class="content-section vip">
+        <div class="vip-blur-box">
+            <h3>👑 VIP Kuponlar Gulply</h3>
+            <p>100% Analiz edilen uly koeffisientli VIP kuponlary görmek üçin ýapyk kanalymyza goşulyň.</p>
+            <a href="https://t.me/yazyň_salgyňyz" target="_blank" class="btn-join">Telegram Arkaly Satyn Al</a>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.content-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            if(tabName === 'free') {
+                document.getElementById('free-section').classList.add('active');
+                event.target.classList.add('active');
+            } else {
+                document.getElementById('vip-section').classList.add('active');
+                event.target.classList.add('active');
+            }
+        }
+    </script>
+</body>
+  </html>
+  
